@@ -9,6 +9,7 @@ const NAV_ITEMS = [
     id: "pharmacy", label: "Pharmacy", icon: Pill, 
     children: [
       { id: "setup", label: "Setup" },
+      { id: "inventory", label: "Inventory", path: "/pharmacy-inventory" },
       { id: "purchase-req", label: "Purchase Requisition" },
       { id: "product-req", label: "Product Requisition" },
       { id: "direct-purchase", label: "Direct Purchase" },
@@ -17,21 +18,24 @@ const NAV_ITEMS = [
     ]
   },
   { 
-    id: "diagnosis", label: "Diagnosis", icon: Activity,
+    id: "clinical", label: "Clinical & Diagnostic", icon: Activity,
     children: [
-      { id: "diag-setup", label: "Setup" },
-      { id: "diag-mr", label: "Diagnosis MR Service" },
-      { id: "diag-money", label: "Diagnosis Money Receipt" },
-      { id: "sample-col", label: "Sample Collection", path: "/sample-collection" },
-      { id: "diag-report", label: "Report" },
+      { id: "lis-dashboard", label: "LIS Dashboard", path: "/lis-dashboard" },
+      { id: "sample-collection", label: "Sample Collection", path: "/sample-collection" },
+      { id: "result-entry", label: "Result Entry", path: "/result-entry" },
+      { id: "report-delivery", label: "Report Delivery", path: "/report-delivery" },
+      { id: "pacs-viewer", label: "Cloud PACS", path: "/pacs-viewer" },
     ]
   },
+  { id: "indoor", label: "Indoor Admission", icon: Building2, path: "/admission", children: [] },
   { id: "dialysis", label: "Dialysis", icon: Syringe, children: [] },
-  { id: "indoor", label: "Indoor", icon: Building2, children: [] },
   { id: "outdoor", label: "Outdoor", icon: Trees, children: [] },
   { id: "report", label: "Report", icon: FileText, children: [] },
   { id: "support", label: "Support", icon: HelpCircle, children: [] },
   { id: "documents", label: "Documents", icon: FileText, path: "/documents", children: [] },
+  { id: "diagnostic-ai", label: "Diagnostic AI", icon: Activity, path: "/diagnostic-ai", children: [] },
+  { id: "reporting", label: "Advanced Reporting", icon: FileText, path: "/reporting", children: [] },
+  { id: "drive", label: "Google Workspace", icon: Building2, path: "/drive", children: [] },
 ];
 
 export default function Sidebar() {
@@ -43,7 +47,7 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-64 border-r border-slate-200 bg-blue-50/50 flex flex-col h-full overflow-y-auto">
+    <aside className="w-64 border-r border-slate-200 bg-slate-50 flex flex-col h-full overflow-y-auto">
       <div className="p-4">
         <h1 className="text-xl font-bold text-blue-900 mb-2 tracking-tight">HIMS SYSTEM</h1>
       </div>
@@ -60,8 +64,8 @@ export default function Sidebar() {
                 <Link 
                   to={item.path}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
-                    isActive ? "bg-blue-100 text-blue-700" : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors",
+                    isActive ? "bg-white text-blue-700 shadow-sm border border-slate-200" : "text-slate-600 hover:bg-white hover:shadow-sm hover:border-slate-200 border border-transparent hover:text-blue-700"
                   )}
                 >
                   <item.icon className="h-5 w-5" />
@@ -71,8 +75,8 @@ export default function Sidebar() {
                 <button
                   onClick={() => toggleExpand(item.id)}
                   className={cn(
-                    "flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors text-slate-700 hover:bg-blue-50 hover:text-blue-700",
-                    isExpanded && "text-blue-700"
+                    "flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold transition-colors text-slate-600 hover:bg-white hover:shadow-sm hover:border-slate-200 border border-transparent hover:text-blue-700",
+                    isExpanded && "bg-white text-blue-700 shadow-sm border-slate-200"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -92,8 +96,8 @@ export default function Sidebar() {
                       key={child.id}
                       to={child.path || "#"}
                       className={cn(
-                        "block rounded-md px-3 py-2 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-700",
-                        location.pathname === child.path && "bg-blue-100 text-blue-700 font-medium"
+                        "block rounded-xl px-3 py-2 text-sm font-medium text-slate-600 hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200 hover:text-blue-700",
+                        location.pathname === child.path && "bg-white border-slate-200 shadow-sm text-blue-700 font-bold"
                       )}
                     >
                       {child.label}

@@ -7,9 +7,9 @@ export default function Topbar() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
+    <header className="flex h-16 items-center justify-between bg-white px-6 py-4 rounded-3xl shadow-sm border border-slate-200 mx-4 mt-4 mb-2">
       <div className="flex items-center gap-4">
-        <button className="rounded-md p-2 text-slate-500 hover:bg-slate-100">
+        <button className="rounded-xl p-2 text-slate-500 hover:bg-slate-100">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
@@ -21,7 +21,7 @@ export default function Topbar() {
         <button className="text-slate-500 hover:text-slate-700">
           <Activity className="h-5 w-5" />
         </button>
-        <button className="flex items-center gap-2 rounded-md bg-orange-100 px-3 py-1.5 text-sm font-medium text-orange-700 hover:bg-orange-200">
+        <button className="flex items-center gap-2 rounded-xl bg-orange-100 px-3 py-1.5 text-sm font-bold text-orange-700 hover:bg-orange-200">
           <HeadphonesIcon className="h-4 w-4" /> Support
         </button>
 
@@ -36,7 +36,7 @@ export default function Topbar() {
           {userMenuOpen && (
             <div className="absolute right-0 mt-2 w-64 rounded-lg border border-slate-200 bg-white shadow-lg ring-1 ring-black ring-opacity-5 z-50">
               <div className="flex items-center p-4 border-b border-slate-100">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-lg font-semibold text-blue-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-lg font-bold text-blue-700">
                   S
                 </div>
                 <div className="ml-3">

@@ -56,7 +56,7 @@ export default function SetupDocuments() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex gap-4">
-            <Button onClick={generateDocument} disabled={loading} className="gap-2">
+            <Button onClick={generateDocument} disabled={loading} className="gap-2 bg-slate-900 text-white hover:bg-slate-800">
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
               {loading ? "Generating (This may take a moment)..." : "Generate Document"}
             </Button>
@@ -69,13 +69,13 @@ export default function SetupDocuments() {
           </div>
 
           {error && (
-            <div className="rounded-md bg-red-50 p-4 text-sm text-red-700">
+            <div className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
               {error}
             </div>
           )}
 
           {document && (
-            <div className="mt-6 rounded-md border border-slate-200 bg-slate-50 p-6">
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-6">
               <pre className="whitespace-pre-wrap text-sm text-slate-700 font-mono overflow-auto max-h-[600px]">
                 {document}
               </pre>

@@ -30,7 +30,7 @@ async function startServer() {
       Do not include intro/outro fluff, just the Markdown document.`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-3.1-pro-preview",
+        model: "gemini-2.5-flash",
         contents: prompt,
       });
 
@@ -38,6 +38,51 @@ async function startServer() {
     } catch (error: any) {
       console.error("Error generating modules:", error);
       res.status(500).json({ error: "Failed to generate document.", details: error.message });
+    }
+  });
+
+  // API route for AI Diagnostic Assistant
+  app.post("/api/diagnostic-ai", async (req, res) => {
+    try {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return res.status(500).json({ error: "Gemini API key is not configured." });
+      }
+
+      const { symptoms, history, labResults } = req.body;
+
+      const ai = new GoogleGenAI({ apiKey });
+      const prompt = `You are an AI-powered diagnostic assistant for physicians. Analyze the following anonymized patient data to suggest potential diagnoses and relevant further tests.
+      
+      Provide the output in JSON format exactly like this:
+      {
+        "diagnoses": [
+          { "condition": "Name of condition", "confidence": 85, "reasoning": "Why this is suspected", "literatureLink": "https://pubmed.ncbi.nlm.nih.gov/..." }
+        ],
+        "recommendedTests": ["Test 1", "Test 2"]
+      }
+
+      Patient Symptoms: ${symptoms}
+      Medical History: ${history}
+      LIS/RIS Lab Results: ${labResults}
+      
+      Ensure you act strictly as an assistant, noting that final diagnosis must be made by the physician. DO NOT include any markdown formatting around the JSON string. Return only valid JSON.`;
+
+      const response = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: prompt,
+        config: {
+          responseMimeType: "application/json",
+        }
+      });
+
+      const jsonStr = response.text || "{}";
+      const parsed = JSON.parse(jsonStr);
+
+      res.json(parsed);
+    } catch (error: any) {
+      console.error("Error in diagnostic AI:", error);
+      res.status(500).json({ error: "Failed to analyze data.", details: error.message });
     }
   });
 

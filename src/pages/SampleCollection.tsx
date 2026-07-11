@@ -18,19 +18,19 @@ export default function SampleCollection() {
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Sample Collection</h1>
         <div className="flex items-center gap-3">
-          <Input placeholder="Enter MR Number" className="w-48" />
-          <Input placeholder="Enter Sample ID" className="w-48" />
+          <Input placeholder="Enter MR Number" className="w-48 text-sm" />
+          <Input placeholder="Enter Sample ID" className="w-48 text-sm" />
           <Button variant="outline" size="icon" className="text-red-500 border-red-200 bg-red-50 hover:bg-red-100 hover:text-red-600">
             <X className="h-4 w-4" />
           </Button>
         </div>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-3xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 bg-slate-50">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-slate-500">Per page:</span>
-            <select className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+            <span className="text-xs font-medium text-slate-500">Per page:</span>
+            <select className="rounded-xl border border-slate-300 bg-white px-3 py-1 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option>25</option>
               <option>50</option>
               <option>100</option>
@@ -43,7 +43,7 @@ export default function SampleCollection() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-600">
+          <table className="w-full text-left text-xs text-slate-600">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-3">S.L</th>
@@ -94,7 +94,7 @@ export default function SampleCollection() {
           </table>
         </div>
         
-        <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3 text-sm text-slate-500">
+        <div className="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-500">
           <div>Showing 1 to 6 of 6 entries</div>
           <div className="flex items-center gap-1">
             <Button variant="outline" size="sm" disabled className="h-8">Previous</Button>

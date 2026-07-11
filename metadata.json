@@ -1,0 +1,6 @@
+{
+  "name": "Smart HIMS Dashboard",
+  "description": "Hospital Information Management System (HIMS) with LIS and ERP features. Includes Patient Admission, Sample Collection, and an AI-powered module list generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
